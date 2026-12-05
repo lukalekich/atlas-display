@@ -1,0 +1,80 @@
+<ui:FluentWindow x:Class="AtlasDisplay.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:views="clr-namespace:AtlasDisplay.Views"
+                 Title="ATLAS Display" Width="1120" Height="780" MinWidth="960" MinHeight="660"
+                 Icon="pack://application:,,,/Assets/app.ico"
+                 ExtendsContentIntoTitleBar="True" WindowBackdropType="Mica"
+                 WindowCornerPreference="Round" WindowStartupLocation="CenterScreen">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <ui:TitleBar x:Name="AppTitleBar" Grid.Row="0" Title="ATLAS Display">
+      <ui:TitleBar.Header>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+          <Image Source="pack://application:,,,/logo.png" Width="34" Height="34" Margin="0,0,8,0" Stretch="Uniform"/>
+          <TextBlock Text="ATLAS Display" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                     Foreground="{StaticResource TextPrimary}"/>
+        </StackPanel>
+      </ui:TitleBar.Header>
+    </ui:TitleBar>
+
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="236"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Sidebar -->
+      <DockPanel Grid.Column="0" Margin="12,6,6,18" LastChildFill="False">
+        <StackPanel DockPanel.Dock="Top">
+          <RadioButton x:Name="NavDisplay" Style="{StaticResource NavItem}" GroupName="nav" Tag="0" Click="Nav_Click">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Glyph}" Text="&#xE7F4;" FontSize="16" Width="30"
+                         Foreground="{StaticResource TextPrimary}"/>
+              <TextBlock Text="Display"/>
+            </StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="NavAnimations" Style="{StaticResource NavItem}" GroupName="nav" Tag="1" Click="Nav_Click">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" FontSize="16" Width="30"
+                         Foreground="{StaticResource TextPrimary}"/>
+              <TextBlock Text="Animations"/>
+            </StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="NavSettings" Style="{StaticResource NavItem}" GroupName="nav" Tag="2" Click="Nav_Click">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Glyph}" Text="&#xE713;" FontSize="16" Width="30"
+                         Foreground="{StaticResource TextPrimary}"/>
+              <TextBlock Text="Settings"/>
+            </StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="NavAbout" Style="{StaticResource NavItem}" GroupName="nav" Tag="3" Click="Nav_Click">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Glyph}" Text="&#xE946;" FontSize="16" Width="30"
+                         Foreground="{StaticResource TextPrimary}"/>
+              <TextBlock Text="About"/>
+            </StackPanel>
+          </RadioButton>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="18,0,0,4">
+          <Ellipse x:Name="SideDot" Width="8" Height="8" Margin="0,1,10,0" VerticalAlignment="Center"/>
+          <TextBlock x:Name="SideStatus" Style="{StaticResource Muted}"/>
+        </StackPanel>
+      </DockPanel>
+
+      <!-- Pages -->
+      <Grid Grid.Column="1">
+        <views:DisplayPage x:Name="PageDisplay"/>
+        <views:AnimationsPage x:Name="PageAnimations" Visibility="Collapsed"/>
+        <views:SettingsPage x:Name="PageSettings" Visibility="Collapsed"/>
+        <views:AboutPage x:Name="PageAbout" Visibility="Collapsed"/>
+      </Grid>
+    </Grid>
+  </Grid>
+</ui:FluentWindow>
