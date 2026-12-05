@@ -1,10 +1,8 @@
 # ATLAS Display
 
-An unofficial, open-source graphical desktop application (GUI) for compatible digital displays used in GAMDIAS products. ATLAS Display can show PC sensor readings, custom numbers, and digit-based animations on the display connected over USB. It is a graphical app, not a command-line tool. Windows is currently supported; Linux support is planned, but no Linux build is available yet.
+An unofficial, open-source graphical desktop application (GUI) for compatible digital displays used in GAMDIAS products. ATLAS Display can show PC sensor readings, custom numbers, and digit-based animations on the display connected over USB. It is a graphical app, not a command-line tool. Windows is currently supported. Linux support is planned, but no Linux build is available yet.
 
 This project is independent and is not affiliated with, endorsed by, or sponsored by GAMDIAS. GAMDIAS and ATLAS are trademarks of their respective owners.
-
-Project information and updates: [Luka Lekich on GitHub](https://github.com/lukalekich).
 
 ## Features
 
@@ -20,9 +18,9 @@ Project information and updates: [Luka Lekich on GitHub](https://github.com/luka
 ## Supported platforms and requirements
 
 - Windows 10 or Windows 11, 64-bit is currently supported.
-- Linux support is planned for a future version; this release does not include a Linux build.
+- Linux support is planned for a future version. This release does not include a Linux build.
 - ATLAS Display uses a graphical interface and is not a command-line application.
-- A compatible GAMDIAS display. The application identifies the tested USB device as VID `1B80`, PID `B538`; other devices are not confirmed to work.
+- A compatible GAMDIAS display. The application identifies the tested USB device as VID `1B80` and PID `B538`. Other devices are not confirmed to work.
 - CPU and other hardware sensor readings use LibreHardwareMonitor and require the signed PawnIO driver on supported hardware. Driver installation is available from **Settings → CPU temperature support**. Administrator approval may be required to install the driver and access CPU sensors.
 - Building from source requires the .NET 8 SDK.
 - Building the setup program additionally requires Inno Setup 6 or 7.
@@ -75,19 +73,19 @@ Enable **Show case ambient temperature in tray** in Settings to show a second tr
 
 ### Startup and closing
 
-The startup option creates a Windows scheduled task for the current account. The app can start minimized. When **Keep running in the tray when closed** is enabled, closing the window hides it; use **Exit** from the tray menu to quit the app. On exit, the program attempts to clear the display.
+The startup option creates a Windows scheduled task for the current account. The app can start minimized. When **Keep running in the tray when closed** is enabled, closing the window hides it. Use **Exit** from the tray menu to quit the app. On exit, the program attempts to clear the display.
 
 ## Experimental behavior and limitations
 
-This is an experimental, device-specific integration. The application communicates with the display through USB HID: it constructs a 64-byte protocol payload and writes it through the HID interface with a report-ID byte. The display's firmware processes the reports and may update more slowly than the application sends them. Depending on the display and its firmware, digits can occasionally lag or freeze. The exact cause may vary by device; this notice does not assume that payload size alone is responsible.
+This is an experimental, device-specific integration. The application communicates with the display through USB HID: it constructs a 64-byte protocol payload and writes it through the HID interface with a report-ID byte. The display's firmware processes the reports and may update more slowly than the application sends them. Depending on the display and its firmware, digits can occasionally lag or freeze. The exact cause may vary by device. This notice does not assume that payload size alone is responsible.
 
 CPU load and RAM usage may also appear delayed or freeze on some displays. These modes depend on the PC sensor values as well as how the display processes updates.
 
-Only the USB device `1B80:B538` is currently targeted. Other GAMDIAS displays, case models, and firmware versions have not been verified. Close other software that writes to this display, such as ZEUS CAST or SignalRGB, while using ATLAS Display; competing writers can cause flicker or inconsistent output.
+Only the USB device `1B80:B538` is currently targeted. Other GAMDIAS displays, case models, and firmware versions have not been verified. Close other software that writes to this display, such as ZEUS CAST or SignalRGB, while using ATLAS Display. Competing writers can cause flicker or inconsistent output.
 
 ## USB HID protocol overview
 
-The application communicates with the display using HID reports. It builds a 64-byte payload; the HID output buffer includes a leading report-ID byte (`00`). The payload begins with `38 B5 01`, carries CPU and GPU digit slots, display mode, temperature unit, and a checksum. The remaining bytes are padding.
+The application communicates with the display using HID reports. It builds a 64-byte payload. The HID output buffer includes a leading report-ID byte (`00`). The payload begins with `38 B5 01`, carries CPU and GPU digit slots, display mode, temperature unit, and a checksum. The remaining bytes are padding.
 
 | Payload byte(s) | Meaning |
 | --- | --- |
@@ -132,7 +130,7 @@ The **About → Diagnostics** page shows connection and sensor information, lets
 
 ## Dependencies and licensing
 
-The application is licensed under the MIT License; see [LICENSE](LICENSE). Third-party components remain under their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the bundled PawnIO Setup details and links to the dependency projects.
+The application is licensed under the MIT License. See [LICENSE](LICENSE). Third-party components remain under their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the bundled PawnIO Setup details and links to the dependency projects.
 
 Main dependencies include [HidSharp](https://github.com/zer7/HidSharp) for USB HID access, [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) for PC sensor readings, and [WPF UI](https://github.com/lepoco/wpfui) for interface controls.
 
