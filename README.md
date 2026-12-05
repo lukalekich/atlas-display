@@ -1,6 +1,6 @@
 # ATLAS Display
 
-An unofficial, open-source Windows application for compatible digital displays used in GAMDIAS products. ATLAS Display can show PC sensor readings, custom numbers, and digit-based animations on the display connected over USB.
+An unofficial, open-source graphical desktop application (GUI) for compatible digital displays used in GAMDIAS products. ATLAS Display can show PC sensor readings, custom numbers, and digit-based animations on the display connected over USB. It is a graphical app, not a command-line tool. Windows is currently supported; Linux support is planned, but no Linux build is available yet.
 
 This project is independent and is not affiliated with, endorsed by, or sponsored by GAMDIAS. GAMDIAS and ATLAS are trademarks of their respective owners.
 
@@ -17,9 +17,11 @@ Project information and updates: [Luka Lekich on GitHub](https://github.com/luka
 - Choose Celsius or Fahrenheit.
 - Minimize to the system tray, start with Windows, and view diagnostic information.
 
-## Compatibility and requirements
+## Supported platforms and requirements
 
-- Windows 10 or Windows 11, 64-bit.
+- Windows 10 or Windows 11, 64-bit is currently supported.
+- Linux support is planned for a future version; this release does not include a Linux build.
+- ATLAS Display uses a graphical interface and is not a command-line application.
 - A compatible GAMDIAS display. The application identifies the tested USB device as VID `1B80`, PID `B538`; other devices are not confirmed to work.
 - CPU and other hardware sensor readings use LibreHardwareMonitor and require the signed PawnIO driver on supported hardware. Driver installation is available from **Settings → CPU temperature support**. Administrator approval may be required to install the driver and access CPU sensors.
 - Building from source requires the .NET 8 SDK.
